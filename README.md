@@ -18,16 +18,20 @@ All pieces in `puzzles/<slug>/pieces/` are anonymous RGBA PNGs (`piece-001.png`.
 
 We encourage trying **both** tracks and sharing what worked (and what failed!).
 
-## Initial Leaderboard (Baseline)
+## Leaderboard
 
-| Submission | Puzzle | Track | Exact (pos+rot) | Pos Exact | Rot Exact | Adjacency | Mean Err |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `uluru` | `reference` | **95.0%** | 96.0% | 97.0% | 93.09% | 0.26 |
-| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `uluru` | `blind` | 0.8% | 1.2% | 24.8% | 6.91% | 13.16 |
-| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `vivid-sydney` | `reference` | **64.67%** | 64.67% | 88.0% | 60.73% | 2.33 |
-| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `vivid-sydney` | `blind` | 2.0% | 4.0% | 24.0% | 9.09% | 7.43 |
+| Submission | Model | Puzzle | Track | Exact (pos+rot) | Pos Exact | Rot Exact | Adjacency | Mean Err |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `vuhung16au-gemini-helium-high` | `Gemini Helium · high` (27 Dec 2026) | `uluru` | `reference` | **100.0%** (500/500) | 100.0% | 100.0% | 100.0% | 0.00 |
+| `vuhung16au-gemini` | `Gemini Helium · medium` (27 Dec 2026) | `uluru` | `reference` | 95.0% (475/500) | 96.0% | 97.0% | 93.09% | 0.26 |
+| `vuhung16au-gemini-helium-high` | `Gemini Helium · high` (27 Dec 2026) | `uluru` | `blind` | **1.2%** (6/500) | 1.4% | **36.2%** | **11.94%** | 13.98 |
+| `vuhung16au-gemini` | `Gemini Helium · medium` (27 Dec 2026) | `uluru` | `blind` | 0.8% (4/500) | 1.2% | 24.8% | 6.91% | 13.16 |
+| `vuhung16au-gemini-helium-high` | `Gemini Helium · high` (27 Dec 2026) | `vivid-sydney` | `reference` | **77.33%** (116/150) | 77.33% | **92.67%** | **73.09%** | **1.11** |
+| `vuhung16au-gemini` | `Gemini Helium · medium` (27 Dec 2026) | `vivid-sydney` | `reference` | 64.67% (97/150) | 64.67% | 88.0% | 60.73% | 2.33 |
+| `vuhung16au-gemini-helium-high` | `Gemini Helium · high` (27 Dec 2026) | `vivid-sydney` | `blind` | 0.67% (1/150) | 0.67% | 3.33% | **15.64%** | 7.71 |
+| `vuhung16au-gemini` | `Gemini Helium · medium` (27 Dec 2026) | `vivid-sydney` | `blind` | **2.0%** (3/150) | 4.0% | 24.0% | 9.09% | 7.43 |
 
-> Baseline model used: **`Gemini Helium · medium`** (as of 27 Dec 2026).
+> Sorted within each `(puzzle, track)` by **Exact (pos+rot) %** (and **Adjacency %** for tie-breaking). Models tested as of 27 Dec 2026: `Gemini Helium · medium` (baseline) and `Gemini Helium · high` (dilated cut-line shape matching + halo-free MGC color + Best-Buddy growing + exhaustive 2-swap).
 
 ## Quick Start
 
