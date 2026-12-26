@@ -1,0 +1,13 @@
+{
+  "puzzleId": "uluru",
+  "title": "Uluru (500 pieces)",
+  "grid": { "rows": 20, "cols": 25 },
+  "pieceCount": 500,
+  "rotationMode": "random",
+  "allowedRotationsCw": [0, 90, 180, 270],
+  "piecesDir": "pieces",
+  "pieceNaming": "piece-001.png .. piece-500.png",
+  "scatteredPreview": "scattered.png",
+  "referenceImage": "reference/ULURU-original.jpg",
+  "note": "Ground truth is kept private by the maintainer for objective PR scoring."
+}

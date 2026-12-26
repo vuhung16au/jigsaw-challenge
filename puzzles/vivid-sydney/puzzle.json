@@ -1,0 +1,13 @@
+{
+  "puzzleId": "vivid-sydney",
+  "title": "Vivid Sydney (150 pieces)",
+  "grid": { "rows": 10, "cols": 15 },
+  "pieceCount": 150,
+  "rotationMode": "random",
+  "allowedRotationsCw": [0, 90, 180, 270],
+  "piecesDir": "pieces",
+  "pieceNaming": "piece-001.png .. piece-150.png",
+  "scatteredPreview": "scattered.png",
+  "referenceImage": "reference/Vivid_Sydney_2024_-_Bright_Lights_Big_City.jpg",
+  "note": "Ground truth is kept private by the maintainer for objective PR scoring."
+}
