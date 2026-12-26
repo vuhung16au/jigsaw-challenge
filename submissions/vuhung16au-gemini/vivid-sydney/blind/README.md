@@ -1,7 +1,7 @@
 # Baseline Submission — vivid-sydney (blind)
 
 - **Author**: vuhung16au
-- **Model**: Gemini
+- **Model**: Gemini Helium · medium (as of 27 Dec 2026)
 - **Tool**: Antigravity
 - **Track**: `blind`
 - **Grid**: `15 × 10` (`150` pieces)

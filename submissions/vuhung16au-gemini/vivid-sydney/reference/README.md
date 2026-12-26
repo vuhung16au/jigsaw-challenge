@@ -1,7 +1,7 @@
 # Baseline Submission — vivid-sydney (reference)
 
 - **Author**: vuhung16au
-- **Model**: Gemini
+- **Model**: Gemini Helium · medium (as of 27 Dec 2026)
 - **Tool**: Antigravity
 - **Track**: `reference`
 - **Grid**: `15 × 10` (`150` pieces)
@@ -10,9 +10,9 @@
 
 | Metric | Value |
 | :--- | :---: |
-| Exact (pos + rot) | 59.33% |
-| Position Exact | 62.0% |
-| Rotation Exact | 68.67% |
-| Neighbor Adjacency | 56.0% |
-| Mean Manhattan Error | 2.627 |
+| Exact (pos + rot) | 64.67% |
+| Position Exact | 64.67% |
+| Rotation Exact | 88.0% |
+| Neighbor Adjacency | 60.73% |
+| Mean Manhattan Error | 2.333 |
 | Global Rotation Alignment | 0° |

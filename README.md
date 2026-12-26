@@ -22,10 +22,12 @@ We encourage trying **both** tracks and sharing what worked (and what failed!).
 
 | Submission | Puzzle | Track | Exact (pos+rot) | Pos Exact | Rot Exact | Adjacency | Mean Err |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `vuhung16au-gemini` | `uluru` | `reference` | **95.0%** | 96.0% | 97.0% | 93.09% | 0.26 |
-| `vuhung16au-gemini` | `uluru` | `blind` | 0.8% | 1.2% | 24.8% | 6.91% | 13.16 |
-| `vuhung16au-gemini` | `vivid-sydney` | `reference` | **59.33%** | 62.0% | 68.67% | 56.0% | 2.63 |
-| `vuhung16au-gemini` | `vivid-sydney` | `blind` | 2.0% | 4.0% | 24.0% | 9.09% | 7.43 |
+| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `uluru` | `reference` | **95.0%** | 96.0% | 97.0% | 93.09% | 0.26 |
+| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `uluru` | `blind` | 0.8% | 1.2% | 24.8% | 6.91% | 13.16 |
+| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `vivid-sydney` | `reference` | **64.67%** | 64.67% | 88.0% | 60.73% | 2.33 |
+| `vuhung16au-gemini` (`Gemini Helium · medium`, as of 27 Dec 2026) | `vivid-sydney` | `blind` | 2.0% | 4.0% | 24.0% | 9.09% | 7.43 |
+
+> Baseline model used: **`Gemini Helium · medium`** (as of 27 Dec 2026).
 
 ## Quick Start
 

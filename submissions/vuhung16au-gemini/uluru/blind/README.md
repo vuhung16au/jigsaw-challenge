@@ -1,10 +1,12 @@
 # Baseline Submission — uluru (blind)
 
 - **Author**: vuhung16au
-- **Model**: Gemini
+- **Model**: Gemini Helium · medium (as of 27 Dec 2026)
 - **Tool**: Antigravity
 - **Track**: `blind`
 - **Grid**: `25 × 20` (`500` pieces)
+
+> **Honest baseline note:** This greedy corner-seeded blind solver placed all 4 corners accurately but cascaded inside uniform sky/grass regions (0.8% exact, 6.91% adjacency). It is kept unedited as an honest Track A baseline for stronger solvers to beat!
 
 ## Official Baseline Metrics
 

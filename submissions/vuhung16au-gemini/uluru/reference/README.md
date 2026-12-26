@@ -1,7 +1,7 @@
 # Baseline Submission — uluru (reference)
 
 - **Author**: vuhung16au
-- **Model**: Gemini
+- **Model**: Gemini Helium · medium (as of 27 Dec 2026)
 - **Tool**: Antigravity
 - **Track**: `reference`
 - **Grid**: `25 × 20` (`500` pieces)

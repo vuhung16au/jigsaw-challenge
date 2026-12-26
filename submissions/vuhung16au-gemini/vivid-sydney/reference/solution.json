@@ -8,7 +8,7 @@
   "pieceCount": 150,
   "metadata": {
     "author": "vuhung16au",
-    "model": "Gemini",
+    "model": "Gemini Helium \u00b7 medium (as of 27 Dec 2026)",
     "tool": "Antigravity",
     "track": "reference",
     "runtimeSeconds": null,
@@ -18,10 +18,10 @@
     {
       "id": "piece-001",
       "gridPos": {
-        "row": 1,
-        "col": 14
+        "row": 0,
+        "col": 7
       },
-      "rotationDeg": 90
+      "rotationDeg": 0
     },
     {
       "id": "piece-002",
@@ -34,34 +34,34 @@
     {
       "id": "piece-003",
       "gridPos": {
-        "row": 0,
-        "col": 7
+        "row": 5,
+        "col": 0
       },
-      "rotationDeg": 90
+      "rotationDeg": 0
     },
     {
       "id": "piece-004",
       "gridPos": {
-        "row": 2,
-        "col": 13
+        "row": 1,
+        "col": 11
       },
-      "rotationDeg": 90
+      "rotationDeg": 0
     },
     {
       "id": "piece-005",
       "gridPos": {
         "row": 0,
-        "col": 0
+        "col": 14
       },
-      "rotationDeg": 270
+      "rotationDeg": 0
     },
     {
       "id": "piece-006",
       "gridPos": {
-        "row": 0,
-        "col": 8
+        "row": 9,
+        "col": 4
       },
-      "rotationDeg": 270
+      "rotationDeg": 90
     },
     {
       "id": "piece-007",
@@ -90,16 +90,16 @@
     {
       "id": "piece-010",
       "gridPos": {
-        "row": 9,
-        "col": 4
+        "row": 2,
+        "col": 0
       },
-      "rotationDeg": 90
+      "rotationDeg": 180
     },
     {
       "id": "piece-011",
       "gridPos": {
-        "row": 2,
-        "col": 12
+        "row": 3,
+        "col": 11
       },
       "rotationDeg": 90
     },
@@ -115,9 +115,9 @@
       "id": "piece-013",
       "gridPos": {
         "row": 1,
-        "col": 2
+        "col": 6
       },
-      "rotationDeg": 270
+      "rotationDeg": 0
     },
     {
       "id": "piece-014",
@@ -146,8 +146,8 @@
     {
       "id": "piece-017",
       "gridPos": {
-        "row": 1,
-        "col": 12
+        "row": 4,
+        "col": 1
       },
       "rotationDeg": 270
     },
@@ -179,39 +179,39 @@
       "id": "piece-021",
       "gridPos": {
         "row": 1,
-        "col": 6
-      },
-      "rotationDeg": 0
-    },
-    {
-      "id": "piece-022",
-      "gridPos": {
-        "row": 2,
-        "col": 2
+        "col": 7
       },
       "rotationDeg": 270
     },
     {
+      "id": "piece-022",
+      "gridPos": {
+        "row": 0,
+        "col": 4
+      },
+      "rotationDeg": 90
+    },
+    {
       "id": "piece-023",
       "gridPos": {
-        "row": 1,
-        "col": 0
+        "row": 0,
+        "col": 5
       },
-      "rotationDeg": 0
+      "rotationDeg": 90
     },
     {
       "id": "piece-024",
       "gridPos": {
-        "row": 9,
-        "col": 3
+        "row": 0,
+        "col": 11
       },
-      "rotationDeg": 180
+      "rotationDeg": 0
     },
     {
       "id": "piece-025",
       "gridPos": {
         "row": 0,
-        "col": 2
+        "col": 3
       },
       "rotationDeg": 90
     },
@@ -227,17 +227,17 @@
       "id": "piece-027",
       "gridPos": {
         "row": 1,
-        "col": 11
+        "col": 2
       },
       "rotationDeg": 90
     },
     {
       "id": "piece-028",
       "gridPos": {
-        "row": 1,
-        "col": 3
+        "row": 4,
+        "col": 2
       },
-      "rotationDeg": 0
+      "rotationDeg": 180
     },
     {
       "id": "piece-029",
@@ -258,16 +258,16 @@
     {
       "id": "piece-031",
       "gridPos": {
-        "row": 3,
-        "col": 11
+        "row": 1,
+        "col": 1
       },
-      "rotationDeg": 270
+      "rotationDeg": 0
     },
     {
       "id": "piece-032",
       "gridPos": {
         "row": 0,
-        "col": 9
+        "col": 6
       },
       "rotationDeg": 180
     },
@@ -282,10 +282,10 @@
     {
       "id": "piece-034",
       "gridPos": {
-        "row": 0,
+        "row": 3,
         "col": 3
       },
-      "rotationDeg": 180
+      "rotationDeg": 270
     },
     {
       "id": "piece-035",
@@ -298,18 +298,18 @@
     {
       "id": "piece-036",
       "gridPos": {
-        "row": 3,
-        "col": 1
+        "row": 4,
+        "col": 3
       },
       "rotationDeg": 180
     },
     {
       "id": "piece-037",
       "gridPos": {
-        "row": 0,
-        "col": 6
+        "row": 3,
+        "col": 14
       },
-      "rotationDeg": 180
+      "rotationDeg": 270
     },
     {
       "id": "piece-038",
@@ -347,9 +347,9 @@
       "id": "piece-042",
       "gridPos": {
         "row": 2,
-        "col": 4
+        "col": 2
       },
-      "rotationDeg": 90
+      "rotationDeg": 270
     },
     {
       "id": "piece-043",
@@ -363,17 +363,17 @@
       "id": "piece-044",
       "gridPos": {
         "row": 0,
-        "col": 14
+        "col": 0
       },
-      "rotationDeg": 180
+      "rotationDeg": 90
     },
     {
       "id": "piece-045",
       "gridPos": {
-        "row": 2,
-        "col": 0
+        "row": 0,
+        "col": 9
       },
-      "rotationDeg": 180
+      "rotationDeg": 270
     },
     {
       "id": "piece-046",
@@ -394,10 +394,10 @@
     {
       "id": "piece-048",
       "gridPos": {
-        "row": 5,
-        "col": 1
+        "row": 2,
+        "col": 11
       },
-      "rotationDeg": 180
+      "rotationDeg": 270
     },
     {
       "id": "piece-049",
@@ -419,17 +419,17 @@
       "id": "piece-051",
       "gridPos": {
         "row": 2,
-        "col": 5
+        "col": 4
       },
-      "rotationDeg": 0
+      "rotationDeg": 270
     },
     {
       "id": "piece-052",
       "gridPos": {
-        "row": 2,
-        "col": 1
+        "row": 1,
+        "col": 13
       },
-      "rotationDeg": 0
+      "rotationDeg": 90
     },
     {
       "id": "piece-053",
@@ -450,26 +450,26 @@
     {
       "id": "piece-055",
       "gridPos": {
-        "row": 3,
-        "col": 0
+        "row": 0,
+        "col": 12
       },
-      "rotationDeg": 270
+      "rotationDeg": 0
     },
     {
       "id": "piece-056",
       "gridPos": {
-        "row": 0,
+        "row": 9,
         "col": 5
       },
-      "rotationDeg": 90
+      "rotationDeg": 270
     },
     {
       "id": "piece-057",
       "gridPos": {
-        "row": 4,
-        "col": 1
+        "row": 8,
+        "col": 7
       },
-      "rotationDeg": 180
+      "rotationDeg": 0
     },
     {
       "id": "piece-058",
@@ -515,7 +515,7 @@
       "id": "piece-063",
       "gridPos": {
         "row": 3,
-        "col": 13
+        "col": 7
       },
       "rotationDeg": 90
     },
@@ -546,10 +546,10 @@
     {
       "id": "piece-067",
       "gridPos": {
-        "row": 4,
-        "col": 0
+        "row": 0,
+        "col": 8
       },
-      "rotationDeg": 0
+      "rotationDeg": 90
     },
     {
       "id": "piece-068",
@@ -586,18 +586,18 @@
     {
       "id": "piece-072",
       "gridPos": {
-        "row": 6,
-        "col": 1
+        "row": 2,
+        "col": 5
       },
       "rotationDeg": 0
     },
     {
       "id": "piece-073",
       "gridPos": {
-        "row": 0,
-        "col": 12
+        "row": 3,
+        "col": 0
       },
-      "rotationDeg": 90
+      "rotationDeg": 0
     },
     {
       "id": "piece-074",
@@ -611,23 +611,23 @@
       "id": "piece-075",
       "gridPos": {
         "row": 3,
-        "col": 3
+        "col": 13
       },
       "rotationDeg": 0
     },
     {
       "id": "piece-076",
       "gridPos": {
-        "row": 8,
-        "col": 7
+        "row": 6,
+        "col": 1
       },
-      "rotationDeg": 90
+      "rotationDeg": 270
     },
     {
       "id": "piece-077",
       "gridPos": {
         "row": 9,
-        "col": 1
+        "col": 3
       },
       "rotationDeg": 270
     },
@@ -635,17 +635,17 @@
       "id": "piece-078",
       "gridPos": {
         "row": 2,
-        "col": 6
+        "col": 1
       },
-      "rotationDeg": 90
+      "rotationDeg": 270
     },
     {
       "id": "piece-079",
       "gridPos": {
         "row": 1,
-        "col": 13
+        "col": 8
       },
-      "rotationDeg": 180
+      "rotationDeg": 0
     },
     {
       "id": "piece-080",
@@ -675,9 +675,9 @@
       "id": "piece-083",
       "gridPos": {
         "row": 3,
-        "col": 2
+        "col": 1
       },
-      "rotationDeg": 0
+      "rotationDeg": 270
     },
     {
       "id": "piece-084",
@@ -690,10 +690,10 @@
     {
       "id": "piece-085",
       "gridPos": {
-        "row": 1,
-        "col": 5
+        "row": 3,
+        "col": 2
       },
-      "rotationDeg": 0
+      "rotationDeg": 270
     },
     {
       "id": "piece-086",
@@ -722,10 +722,10 @@
     {
       "id": "piece-089",
       "gridPos": {
-        "row": 0,
-        "col": 4
+        "row": 4,
+        "col": 0
       },
-      "rotationDeg": 180
+      "rotationDeg": 90
     },
     {
       "id": "piece-090",
@@ -754,10 +754,10 @@
     {
       "id": "piece-093",
       "gridPos": {
-        "row": 0,
-        "col": 13
+        "row": 1,
+        "col": 0
       },
-      "rotationDeg": 270
+      "rotationDeg": 180
     },
     {
       "id": "piece-094",
@@ -795,7 +795,7 @@
       "id": "piece-098",
       "gridPos": {
         "row": 0,
-        "col": 10
+        "col": 2
       },
       "rotationDeg": 90
     },
@@ -803,9 +803,9 @@
       "id": "piece-099",
       "gridPos": {
         "row": 1,
-        "col": 4
+        "col": 5
       },
-      "rotationDeg": 270
+      "rotationDeg": 90
     },
     {
       "id": "piece-100",
@@ -835,9 +835,9 @@
       "id": "piece-103",
       "gridPos": {
         "row": 2,
-        "col": 11
+        "col": 6
       },
-      "rotationDeg": 0
+      "rotationDeg": 180
     },
     {
       "id": "piece-104",
@@ -858,10 +858,10 @@
     {
       "id": "piece-106",
       "gridPos": {
-        "row": 5,
-        "col": 0
+        "row": 0,
+        "col": 13
       },
-      "rotationDeg": 90
+      "rotationDeg": 180
     },
     {
       "id": "piece-107",
@@ -874,26 +874,26 @@
     {
       "id": "piece-108",
       "gridPos": {
-        "row": 3,
-        "col": 7
+        "row": 2,
+        "col": 3
       },
-      "rotationDeg": 90
+      "rotationDeg": 180
     },
     {
       "id": "piece-109",
       "gridPos": {
         "row": 1,
-        "col": 1
+        "col": 3
       },
-      "rotationDeg": 90
+      "rotationDeg": 0
     },
     {
       "id": "piece-110",
       "gridPos": {
-        "row": 1,
-        "col": 8
+        "row": 3,
+        "col": 6
       },
-      "rotationDeg": 0
+      "rotationDeg": 90
     },
     {
       "id": "piece-111",
@@ -987,7 +987,7 @@
       "id": "piece-122",
       "gridPos": {
         "row": 0,
-        "col": 11
+        "col": 10
       },
       "rotationDeg": 0
     },
@@ -1018,26 +1018,26 @@
     {
       "id": "piece-126",
       "gridPos": {
-        "row": 2,
-        "col": 3
+        "row": 5,
+        "col": 1
       },
       "rotationDeg": 270
     },
     {
       "id": "piece-127",
       "gridPos": {
-        "row": 4,
-        "col": 6
+        "row": 1,
+        "col": 12
       },
-      "rotationDeg": 180
+      "rotationDeg": 270
     },
     {
       "id": "piece-128",
       "gridPos": {
-        "row": 0,
-        "col": 1
+        "row": 1,
+        "col": 4
       },
-      "rotationDeg": 270
+      "rotationDeg": 180
     },
     {
       "id": "piece-129",
@@ -1051,9 +1051,9 @@
       "id": "piece-130",
       "gridPos": {
         "row": 4,
-        "col": 2
+        "col": 6
       },
-      "rotationDeg": 0
+      "rotationDeg": 180
     },
     {
       "id": "piece-131",
@@ -1098,10 +1098,10 @@
     {
       "id": "piece-136",
       "gridPos": {
-        "row": 3,
-        "col": 14
+        "row": 0,
+        "col": 1
       },
-      "rotationDeg": 180
+      "rotationDeg": 90
     },
     {
       "id": "piece-137",
@@ -1154,18 +1154,18 @@
     {
       "id": "piece-143",
       "gridPos": {
-        "row": 3,
-        "col": 6
+        "row": 2,
+        "col": 12
       },
-      "rotationDeg": 180
+      "rotationDeg": 0
     },
     {
       "id": "piece-144",
       "gridPos": {
-        "row": 4,
-        "col": 3
+        "row": 1,
+        "col": 14
       },
-      "rotationDeg": 270
+      "rotationDeg": 0
     },
     {
       "id": "piece-145",
@@ -1187,7 +1187,7 @@
       "id": "piece-147",
       "gridPos": {
         "row": 9,
-        "col": 5
+        "col": 1
       },
       "rotationDeg": 0
     },
@@ -1202,10 +1202,10 @@
     {
       "id": "piece-149",
       "gridPos": {
-        "row": 1,
-        "col": 7
+        "row": 2,
+        "col": 13
       },
-      "rotationDeg": 270
+      "rotationDeg": 90
     },
     {
       "id": "piece-150",
