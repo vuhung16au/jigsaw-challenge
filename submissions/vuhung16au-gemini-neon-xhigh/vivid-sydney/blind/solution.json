@@ -1,0 +1,1226 @@
+{
+  "puzzleId": "vivid-sydney",
+  "solverMode": "blind",
+  "grid": {
+    "rows": 10,
+    "cols": 15
+  },
+  "pieceCount": 150,
+  "metadata": {
+    "author": "vuhung16au",
+    "model": "Gemini Neon \u00b7 xhigh (as of 27 Dec 2026)",
+    "tool": "Antigravity",
+    "track": "blind",
+    "runtimeSeconds": 48.77,
+    "shapeViolations": 0,
+    "rimParams": {
+      "dilateR2x": 3.7,
+      "shapeMetric": "mean",
+      "colorInset": 5.5,
+      "shapeWeight": 0.85
+    },
+    "humanInterventions": "Automated pipeline"
+  },
+  "pieces": [
+    {
+      "id": "piece-001",
+      "gridPos": {
+        "row": 9,
+        "col": 7
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-002",
+      "gridPos": {
+        "row": 1,
+        "col": 13
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-003",
+      "gridPos": {
+        "row": 7,
+        "col": 14
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-004",
+      "gridPos": {
+        "row": 6,
+        "col": 3
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-005",
+      "gridPos": {
+        "row": 9,
+        "col": 0
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-006",
+      "gridPos": {
+        "row": 0,
+        "col": 10
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-007",
+      "gridPos": {
+        "row": 0,
+        "col": 4
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-008",
+      "gridPos": {
+        "row": 1,
+        "col": 6
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-009",
+      "gridPos": {
+        "row": 5,
+        "col": 2
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-010",
+      "gridPos": {
+        "row": 6,
+        "col": 0
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-011",
+      "gridPos": {
+        "row": 8,
+        "col": 1
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-012",
+      "gridPos": {
+        "row": 3,
+        "col": 2
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-013",
+      "gridPos": {
+        "row": 6,
+        "col": 13
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-014",
+      "gridPos": {
+        "row": 4,
+        "col": 3
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-015",
+      "gridPos": {
+        "row": 4,
+        "col": 0
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-016",
+      "gridPos": {
+        "row": 1,
+        "col": 2
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-017",
+      "gridPos": {
+        "row": 8,
+        "col": 2
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-018",
+      "gridPos": {
+        "row": 2,
+        "col": 10
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-019",
+      "gridPos": {
+        "row": 3,
+        "col": 11
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-020",
+      "gridPos": {
+        "row": 4,
+        "col": 6
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-021",
+      "gridPos": {
+        "row": 7,
+        "col": 11
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-022",
+      "gridPos": {
+        "row": 9,
+        "col": 3
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-023",
+      "gridPos": {
+        "row": 0,
+        "col": 13
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-024",
+      "gridPos": {
+        "row": 9,
+        "col": 4
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-025",
+      "gridPos": {
+        "row": 9,
+        "col": 6
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-026",
+      "gridPos": {
+        "row": 3,
+        "col": 1
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-027",
+      "gridPos": {
+        "row": 6,
+        "col": 8
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-028",
+      "gridPos": {
+        "row": 4,
+        "col": 13
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-029",
+      "gridPos": {
+        "row": 0,
+        "col": 14
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-030",
+      "gridPos": {
+        "row": 4,
+        "col": 5
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-031",
+      "gridPos": {
+        "row": 7,
+        "col": 1
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-032",
+      "gridPos": {
+        "row": 9,
+        "col": 2
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-033",
+      "gridPos": {
+        "row": 5,
+        "col": 4
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-034",
+      "gridPos": {
+        "row": 7,
+        "col": 2
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-035",
+      "gridPos": {
+        "row": 3,
+        "col": 3
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-036",
+      "gridPos": {
+        "row": 6,
+        "col": 11
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-037",
+      "gridPos": {
+        "row": 5,
+        "col": 14
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-038",
+      "gridPos": {
+        "row": 3,
+        "col": 5
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-039",
+      "gridPos": {
+        "row": 1,
+        "col": 12
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-040",
+      "gridPos": {
+        "row": 2,
+        "col": 9
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-041",
+      "gridPos": {
+        "row": 2,
+        "col": 8
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-042",
+      "gridPos": {
+        "row": 6,
+        "col": 7
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-043",
+      "gridPos": {
+        "row": 2,
+        "col": 4
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-044",
+      "gridPos": {
+        "row": 9,
+        "col": 14
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-045",
+      "gridPos": {
+        "row": 9,
+        "col": 10
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-046",
+      "gridPos": {
+        "row": 5,
+        "col": 3
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-047",
+      "gridPos": {
+        "row": 2,
+        "col": 7
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-048",
+      "gridPos": {
+        "row": 7,
+        "col": 12
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-049",
+      "gridPos": {
+        "row": 6,
+        "col": 10
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-050",
+      "gridPos": {
+        "row": 3,
+        "col": 4
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-051",
+      "gridPos": {
+        "row": 7,
+        "col": 10
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-052",
+      "gridPos": {
+        "row": 8,
+        "col": 11
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-053",
+      "gridPos": {
+        "row": 6,
+        "col": 5
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-054",
+      "gridPos": {
+        "row": 0,
+        "col": 12
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-055",
+      "gridPos": {
+        "row": 9,
+        "col": 12
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-056",
+      "gridPos": {
+        "row": 0,
+        "col": 9
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-057",
+      "gridPos": {
+        "row": 7,
+        "col": 13
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-058",
+      "gridPos": {
+        "row": 1,
+        "col": 1
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-059",
+      "gridPos": {
+        "row": 8,
+        "col": 6
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-060",
+      "gridPos": {
+        "row": 3,
+        "col": 10
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-061",
+      "gridPos": {
+        "row": 0,
+        "col": 0
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-062",
+      "gridPos": {
+        "row": 0,
+        "col": 1
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-063",
+      "gridPos": {
+        "row": 6,
+        "col": 1
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-064",
+      "gridPos": {
+        "row": 2,
+        "col": 13
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-065",
+      "gridPos": {
+        "row": 1,
+        "col": 10
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-066",
+      "gridPos": {
+        "row": 4,
+        "col": 12
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-067",
+      "gridPos": {
+        "row": 9,
+        "col": 9
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-068",
+      "gridPos": {
+        "row": 2,
+        "col": 3
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-069",
+      "gridPos": {
+        "row": 7,
+        "col": 4
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-070",
+      "gridPos": {
+        "row": 4,
+        "col": 9
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-071",
+      "gridPos": {
+        "row": 4,
+        "col": 7
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-072",
+      "gridPos": {
+        "row": 7,
+        "col": 9
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-073",
+      "gridPos": {
+        "row": 7,
+        "col": 0
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-074",
+      "gridPos": {
+        "row": 2,
+        "col": 5
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-075",
+      "gridPos": {
+        "row": 7,
+        "col": 7
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-076",
+      "gridPos": {
+        "row": 3,
+        "col": 13
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-077",
+      "gridPos": {
+        "row": 0,
+        "col": 11
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-078",
+      "gridPos": {
+        "row": 5,
+        "col": 12
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-079",
+      "gridPos": {
+        "row": 7,
+        "col": 6
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-080",
+      "gridPos": {
+        "row": 8,
+        "col": 5
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-081",
+      "gridPos": {
+        "row": 6,
+        "col": 4
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-082",
+      "gridPos": {
+        "row": 2,
+        "col": 11
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-083",
+      "gridPos": {
+        "row": 8,
+        "col": 12
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-084",
+      "gridPos": {
+        "row": 3,
+        "col": 12
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-085",
+      "gridPos": {
+        "row": 8,
+        "col": 8
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-086",
+      "gridPos": {
+        "row": 2,
+        "col": 12
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-087",
+      "gridPos": {
+        "row": 8,
+        "col": 4
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-088",
+      "gridPos": {
+        "row": 5,
+        "col": 9
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-089",
+      "gridPos": {
+        "row": 8,
+        "col": 14
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-090",
+      "gridPos": {
+        "row": 0,
+        "col": 8
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-091",
+      "gridPos": {
+        "row": 1,
+        "col": 8
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-092",
+      "gridPos": {
+        "row": 4,
+        "col": 8
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-093",
+      "gridPos": {
+        "row": 6,
+        "col": 14
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-094",
+      "gridPos": {
+        "row": 3,
+        "col": 7
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-095",
+      "gridPos": {
+        "row": 5,
+        "col": 10
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-096",
+      "gridPos": {
+        "row": 1,
+        "col": 3
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-097",
+      "gridPos": {
+        "row": 1,
+        "col": 4
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-098",
+      "gridPos": {
+        "row": 9,
+        "col": 13
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-099",
+      "gridPos": {
+        "row": 5,
+        "col": 13
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-100",
+      "gridPos": {
+        "row": 6,
+        "col": 2
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-101",
+      "gridPos": {
+        "row": 2,
+        "col": 14
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-102",
+      "gridPos": {
+        "row": 4,
+        "col": 4
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-103",
+      "gridPos": {
+        "row": 7,
+        "col": 3
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-104",
+      "gridPos": {
+        "row": 4,
+        "col": 11
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-105",
+      "gridPos": {
+        "row": 3,
+        "col": 6
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-106",
+      "gridPos": {
+        "row": 9,
+        "col": 8
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-107",
+      "gridPos": {
+        "row": 1,
+        "col": 14
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-108",
+      "gridPos": {
+        "row": 7,
+        "col": 8
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-109",
+      "gridPos": {
+        "row": 8,
+        "col": 13
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-110",
+      "gridPos": {
+        "row": 8,
+        "col": 10
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-111",
+      "gridPos": {
+        "row": 2,
+        "col": 0
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-112",
+      "gridPos": {
+        "row": 0,
+        "col": 2
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-113",
+      "gridPos": {
+        "row": 1,
+        "col": 7
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-114",
+      "gridPos": {
+        "row": 2,
+        "col": 2
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-115",
+      "gridPos": {
+        "row": 3,
+        "col": 8
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-116",
+      "gridPos": {
+        "row": 5,
+        "col": 6
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-117",
+      "gridPos": {
+        "row": 5,
+        "col": 5
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-118",
+      "gridPos": {
+        "row": 2,
+        "col": 6
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-119",
+      "gridPos": {
+        "row": 7,
+        "col": 5
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-120",
+      "gridPos": {
+        "row": 1,
+        "col": 5
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-121",
+      "gridPos": {
+        "row": 0,
+        "col": 5
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-122",
+      "gridPos": {
+        "row": 9,
+        "col": 1
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-123",
+      "gridPos": {
+        "row": 0,
+        "col": 6
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-124",
+      "gridPos": {
+        "row": 4,
+        "col": 1
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-125",
+      "gridPos": {
+        "row": 3,
+        "col": 0
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-126",
+      "gridPos": {
+        "row": 8,
+        "col": 9
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-127",
+      "gridPos": {
+        "row": 5,
+        "col": 8
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-128",
+      "gridPos": {
+        "row": 8,
+        "col": 3
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-129",
+      "gridPos": {
+        "row": 3,
+        "col": 9
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-130",
+      "gridPos": {
+        "row": 5,
+        "col": 11
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-131",
+      "gridPos": {
+        "row": 1,
+        "col": 11
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-132",
+      "gridPos": {
+        "row": 5,
+        "col": 0
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-133",
+      "gridPos": {
+        "row": 0,
+        "col": 3
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-134",
+      "gridPos": {
+        "row": 3,
+        "col": 14
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-135",
+      "gridPos": {
+        "row": 5,
+        "col": 7
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-136",
+      "gridPos": {
+        "row": 9,
+        "col": 11
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-137",
+      "gridPos": {
+        "row": 1,
+        "col": 0
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-138",
+      "gridPos": {
+        "row": 5,
+        "col": 1
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-139",
+      "gridPos": {
+        "row": 4,
+        "col": 2
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-140",
+      "gridPos": {
+        "row": 6,
+        "col": 6
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-141",
+      "gridPos": {
+        "row": 4,
+        "col": 14
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-142",
+      "gridPos": {
+        "row": 4,
+        "col": 10
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-143",
+      "gridPos": {
+        "row": 6,
+        "col": 12
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-144",
+      "gridPos": {
+        "row": 8,
+        "col": 0
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-145",
+      "gridPos": {
+        "row": 2,
+        "col": 1
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-146",
+      "gridPos": {
+        "row": 0,
+        "col": 7
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "piece-147",
+      "gridPos": {
+        "row": 9,
+        "col": 5
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "piece-148",
+      "gridPos": {
+        "row": 1,
+        "col": 9
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "piece-149",
+      "gridPos": {
+        "row": 8,
+        "col": 7
+      },
+      "rotationDeg": 270
+    },
+    {
+      "id": "piece-150",
+      "gridPos": {
+        "row": 6,
+        "col": 9
+      },
+      "rotationDeg": 0
+    }
+  ]
+}
