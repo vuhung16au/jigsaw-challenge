@@ -7,6 +7,12 @@ Use your AI coding assistant and computer vision skills to solve real shuffled, 
 
 > **Live Leaderboard:** [**https://jigsaw-challenge.pages.dev**](https://jigsaw-challenge.pages.dev) (auto-generated from [`LEADERBOARD.md`](LEADERBOARD.md))
 
+## Video Demo
+
+[![Watch: AI Solves a 500-Piece Uluru Jigsaw Puzzle (Blind vs Reference)](https://img.youtube.com/vi/ImUdrbu_lAY/maxresdefault.jpg)](https://youtu.be/ImUdrbu_lAY)
+
+Watch `Gemini Carbon · high` solve the 500-piece Uluru puzzle side-by-side across **Track A (Blind, `37.87s`)** and **Track B (Reference, `88.59s`)** with **100.0% exact accuracy**: [YouTube](https://youtu.be/ImUdrbu_lAY) · [Instagram](https://www.instagram.com/p/DhcSG1FBVyx/)
+
 ## Puzzles
 
 | Puzzle | Grid | Pieces | Challenge Notes | Folder |
