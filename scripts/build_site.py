@@ -210,20 +210,27 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
   <meta name="description" content="Official leaderboard comparing AI models on real shuffled, randomly rotated jigsaw puzzles (Uluru 500 pcs & Vivid Sydney 150 pcs) across Blind and Reference-Assisted tracks." />
   <style>
     :root {{
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-2: #182133;
-      --border: #253047;
-      --text: #e8eefc;
-      --muted: #93a4c4;
-      --cyan: #22d3ee;
-      --cyan-soft: rgba(34, 211, 238, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --accent: #60a5fa;
+      /* Primary Colors */
+      --bookpurple: #3C1053;   /* RGB(60, 16, 83) */
+      --bookred: #F2120C;      /* RGB(242, 18, 12) */
+      --bookblack: #000000;    /* RGB(0, 0, 0) */
+      --bookwhite: #FFFFFF;    /* RGB(255, 255, 255) */
+
+      /* Secondary Colors */
+      --lawpurple: #B51825;    /* RGB(181, 24, 37) */
+      --warmstone: #918B83;    /* RGB(145, 139, 131) */
+      --deepcharcoal: #302C2A; /* RGB(48, 44, 42) */
+      --softivory: #F2EFEB;    /* RGB(242, 239, 235) */
+
+      /* Semantic Tokens */
+      --bg: var(--softivory);
+      --surface: var(--bookwhite);
+      --border: rgba(145, 139, 131, 0.38);
+      --border-strong: rgba(145, 139, 131, 0.58);
+      --text: var(--deepcharcoal);
+      --muted: #665f59;
       --radius: 14px;
+      --shadow: 0 2px 10px rgba(48, 44, 42, 0.05);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }}
@@ -231,16 +238,20 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
     body {{
       margin: 0;
       font-family: var(--font);
-      background:
-        radial-gradient(1200px 600px at 15% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
-        radial-gradient(900px 500px at 90% 0%, rgba(245, 158, 11, 0.10), transparent 55%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
     }}
-    a {{ color: var(--accent); text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
+    body::before {{
+      content: "";
+      display: block;
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--bookpurple) 0%, var(--bookpurple) 62%, var(--lawpurple) 84%, var(--bookred) 100%);
+    }}
+    a {{ color: var(--bookpurple); text-decoration: none; }}
+    a:hover {{ color: var(--lawpurple); text-decoration: underline; }}
     .wrap {{
       max-width: 1340px;
       margin: 0 auto;
@@ -253,33 +264,43 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       align-items: flex-start;
       gap: 20px;
       padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--bookpurple);
     }}
     .eyebrow {{
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: var(--cyan-soft);
-      color: var(--cyan);
+      background: rgba(60, 16, 83, 0.10);
+      border: 1px solid rgba(60, 16, 83, 0.25);
+      color: var(--bookpurple);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 10px;
     }}
     h1 {{
       margin: 0 0 8px;
+      color: var(--bookblack);
       font-size: clamp(28px, 4vw, 42px);
       letter-spacing: -0.02em;
       line-height: 1.1;
     }}
     .subtitle {{
       margin: 0;
-      max-width: 680px;
-      color: var(--muted);
+      max-width: 700px;
+      color: var(--deepcharcoal);
       font-size: 15px;
+    }}
+    .subtitle code {{
+      background: rgba(60, 16, 83, 0.08);
+      color: var(--bookpurple);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 13px;
     }}
     .cta-row {{
       display: flex;
@@ -295,24 +316,27 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      border: 1px solid var(--border-strong);
+      background: var(--bookwhite);
+      color: var(--deepcharcoal);
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }}
     .btn:hover {{
       text-decoration: none;
-      border-color: var(--accent);
-      background: var(--surface-2);
+      border-color: var(--bookpurple);
+      color: var(--bookpurple);
       transform: translateY(-1px);
     }}
     .btn-primary {{
-      background: linear-gradient(135deg, #2563eb, #0891b2);
-      border-color: transparent;
-      color: #fff;
+      background: var(--bookpurple);
+      border-color: var(--bookpurple);
+      color: var(--bookwhite);
     }}
     .btn-primary:hover {{
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      background: var(--lawpurple);
+      border-color: var(--lawpurple);
+      color: var(--bookwhite);
     }}
     .kpis {{
       display: grid;
@@ -323,19 +347,25 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
     .kpi {{
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--bookpurple);
       border-radius: var(--radius);
       padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }}
+    .kpi:nth-child(even) {{
+      border-top-color: var(--lawpurple);
     }}
     .kpi-label {{
       color: var(--muted);
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      font-weight: 600;
+      font-weight: 700;
     }}
     .kpi-value {{
+      color: var(--bookblack);
       font-size: 28px;
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
     }}
@@ -355,6 +385,7 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }}
     .pill-group {{
       display: flex;
@@ -364,7 +395,7 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
     }}
     .group-label {{
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin-right: 4px;
       text-transform: uppercase;
@@ -374,43 +405,47 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       cursor: pointer;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      background: var(--softivory);
+      color: var(--deepcharcoal);
       font-size: 13px;
       font-weight: 600;
       transition: all 0.12s ease;
     }}
-    .pill:hover {{ color: var(--text); border-color: #3d4f73; }}
+    .pill:hover {{ color: var(--bookpurple); border-color: var(--bookpurple); }}
     .pill.active {{
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #06101f;
+      background: var(--bookpurple);
+      border-color: var(--bookpurple);
+      color: var(--bookwhite);
     }}
     .pill.active[data-track="blind"] {{
-      background: var(--cyan);
-      border-color: var(--cyan);
+      background: var(--bookpurple);
+      border-color: var(--bookpurple);
+      color: var(--bookwhite);
     }}
     .pill.active[data-track="reference"] {{
-      background: var(--amber);
-      border-color: var(--amber);
+      background: var(--lawpurple);
+      border-color: var(--lawpurple);
+      color: var(--bookwhite);
     }}
     .search {{
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--softivory);
+      border: 1px solid var(--border-strong);
       border-radius: 9px;
       padding: 8px 12px;
-      color: var(--text);
+      color: var(--bookblack);
       font-size: 13px;
       min-width: 220px;
       outline: none;
     }}
-    .search:focus {{ border-color: var(--accent); }}
+    .search::placeholder {{ color: var(--muted); }}
+    .search:focus {{ border-color: var(--bookpurple); background: var(--bookwhite); }}
     .table-card {{
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: var(--shadow);
     }}
     .table-scroll {{
       overflow-x: auto;
@@ -423,30 +458,31 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
     }}
     thead th {{
       text-align: left;
-      padding: 12px 14px;
-      background: var(--surface-2);
-      color: var(--muted);
+      padding: 13px 14px;
+      background: var(--bookpurple);
+      color: var(--bookwhite);
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--lawpurple);
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
     }}
-    thead th:hover {{ color: var(--text); }}
+    thead th:hover {{ background: #4d1769; }}
     thead th.num, tbody td.num {{ text-align: right; font-variant-numeric: tabular-nums; }}
     thead th.center, tbody td.center {{ text-align: center; }}
     tbody tr {{
-      border-bottom: 1px solid rgba(37, 48, 71, 0.7);
+      border-bottom: 1px solid rgba(145, 139, 131, 0.25);
       transition: background 0.1s ease;
     }}
+    tbody tr:nth-child(even) {{ background: rgba(242, 239, 235, 0.42); }}
     tbody tr:last-child {{ border-bottom: none; }}
-    tbody tr:hover {{ background: rgba(96, 165, 250, 0.06); }}
-    tbody td {{ padding: 11px 14px; vertical-align: middle; }}
-    .rank {{ font-weight: 700; width: 54px; text-align: center; }}
-    .model-name {{ font-weight: 600; color: var(--text); }}
+    tbody tr:hover {{ background: rgba(60, 16, 83, 0.06); }}
+    tbody td {{ padding: 11px 14px; vertical-align: middle; color: var(--deepcharcoal); }}
+    .rank {{ font-weight: 700; width: 54px; text-align: center; color: var(--bookblack); }}
+    .model-name {{ font-weight: 700; color: var(--bookblack); }}
     .sub-id {{
       display: block;
       font-family: var(--mono);
@@ -460,13 +496,27 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }}
-    .badge-blind {{ background: var(--cyan-soft); color: var(--cyan); }}
-    .badge-ref {{ background: var(--amber-soft); color: var(--amber); }}
-    .badge-puzzle {{ background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }}
-    .badge-perfect {{ background: var(--green-soft); color: var(--green); font-weight: 700; }}
+    .badge-blind {{ background: rgba(60, 16, 83, 0.11); color: var(--bookpurple); }}
+    .badge-ref {{ background: rgba(181, 24, 37, 0.11); color: var(--lawpurple); }}
+    .badge-puzzle {{ background: var(--softivory); color: var(--deepcharcoal); border: 1px solid rgba(145, 139, 131, 0.35); }}
+    .badge-perfect {{
+      background: var(--bookpurple);
+      color: var(--bookwhite);
+      border: 1px solid var(--bookpurple);
+      font-weight: 700;
+    }}
+    .badge-perfect::before {{
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bookred);
+      margin-right: 6px;
+    }}
     .frac {{ color: var(--muted); font-size: 12px; margin-left: 4px; }}
     .links-cell {{ white-space: nowrap; }}
     .links-cell a {{
@@ -474,13 +524,16 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       padding: 3px 6px;
       margin: 0 1px;
       border-radius: 6px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(145, 139, 131, 0.42);
+      background: var(--softivory);
       font-size: 11px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--deepcharcoal);
     }}
     .links-cell a:hover {{
-      color: var(--text);
-      border-color: var(--accent);
+      background: var(--bookpurple);
+      color: var(--bookwhite);
+      border-color: var(--bookpurple);
       text-decoration: none;
     }}
     .empty {{
@@ -494,29 +547,32 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 22px;
+      box-shadow: var(--shadow);
     }}
     .section h2 {{
       margin: 0 0 12px;
       font-size: 18px;
+      color: var(--bookblack);
       letter-spacing: -0.01em;
     }}
     .notes-list {{
       margin: 0;
       padding-left: 20px;
-      color: var(--muted);
+      color: var(--deepcharcoal);
       font-size: 14px;
     }}
     .notes-list li {{ margin: 6px 0; }}
     .notes-list ul {{ margin-top: 6px; padding-left: 18px; }}
     .notes-list code {{
-      background: var(--surface-2);
-      color: #dbeafe;
+      background: var(--softivory);
+      color: var(--bookpurple);
+      border: 1px solid rgba(145, 139, 131, 0.30);
       padding: 1px 5px;
       border-radius: 5px;
       font-family: var(--mono);
       font-size: 12px;
     }}
-    .notes-list strong {{ color: var(--text); }}
+    .notes-list strong {{ color: var(--bookblack); }}
     .tracks-grid {{
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -526,15 +582,23 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
     .track-box {{
       padding: 14px 16px;
       border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--softivory);
+      border: 1px solid rgba(145, 139, 131, 0.35);
     }}
-    .track-box h3 {{ margin: 0 0 6px; font-size: 15px; }}
-    .track-box p {{ margin: 0; font-size: 13px; color: var(--muted); }}
+    .track-box h3 {{ margin: 0 0 6px; font-size: 15px; color: var(--bookblack); }}
+    .track-box p {{ margin: 0; font-size: 13px; color: var(--deepcharcoal); }}
+    .track-box code {{
+      background: var(--bookwhite);
+      color: var(--bookpurple);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }}
     footer {{
       margin-top: 32px;
       padding-top: 18px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-strong);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -542,7 +606,7 @@ def build_html(rows: list[dict[str, Any]], note_lines: list[str], repo_url: str)
       font-size: 13px;
       color: var(--muted);
     }}
-    .sort-ind {{ font-size: 10px; opacity: 0.7; margin-left: 3px; }}
+    .sort-ind {{ font-size: 10px; opacity: 0.85; margin-left: 3px; }}
     .meta-bar {{
       font-size: 12px;
       color: var(--muted);

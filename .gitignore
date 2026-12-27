@@ -2,8 +2,11 @@
 __pycache__/
 *.py[cod]
 .venv/
+.wrangler/
 dist/
 renders/*.mp4
 ground-truth.json
 **/ground-truth.json
 *.tmp
+
+bloggings/
