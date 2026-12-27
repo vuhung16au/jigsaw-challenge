@@ -25,16 +25,26 @@ FPS = 30
 TOTAL_SEC = 58
 TOTAL_FRAMES = FPS * TOTAL_SEC  # 1740 frames
 
-# Colors (RGB)
-BG = (11, 15, 23)
-SURFACE = (18, 24, 38)
-BORDER = (39, 51, 76)
-TEXT = (232, 238, 252)
-MUTED = (147, 164, 196)
-CYAN = (34, 211, 238)
-AMBER = (245, 158, 11)
-GREEN = (52, 211, 153)
-BOARD_BG = (16, 21, 31)
+# Editorial Palette (RGB) — matches https://jigsaw-challenge.pages.dev/
+BOOK_PURPLE = (60, 16, 83)     # RGB(60, 16, 83)   #3C1053
+BOOK_RED = (242, 18, 12)       # RGB(242, 18, 12)  #F2120C
+BOOK_BLACK = (0, 0, 0)         # RGB(0, 0, 0)      #000000
+BOOK_WHITE = (255, 255, 255)   # RGB(255, 255, 255) #FFFFFF
+LAW_PURPLE = (181, 24, 37)     # RGB(181, 24, 37)  #B51825
+WARM_STONE = (145, 139, 131)   # RGB(145, 139, 131) #918B83
+DEEP_CHARCOAL = (48, 44, 42)   # RGB(48, 44, 42)   #302C2A
+SOFT_IVORY = (242, 239, 235)   # RGB(242, 239, 235) #F2EFEB
+
+# Semantic mappings
+BG = SOFT_IVORY
+SURFACE = BOOK_WHITE
+BORDER = WARM_STONE
+TEXT = DEEP_CHARCOAL
+MUTED = WARM_STONE
+TRACK_A_COLOR = BOOK_PURPLE
+TRACK_B_COLOR = LAW_PURPLE
+BOARD_BG = DEEP_CHARCOAL
+GRID_LINE = (76, 70, 66)
 
 # Layout geometry for split-screen boards
 LEFT_X, RIGHT_X = 48, 972
@@ -289,86 +299,102 @@ def draw_rounded_box(
     draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
 
 
+def draw_top_accent_bar(draw: ImageDraw.ImageDraw) -> None:
+    """Draw a 6px editorial accent bar: bookpurple -> lawpurple -> bookred."""
+    h = 6
+    x1 = int(WIDTH * 0.62)
+    x2 = int(WIDTH * 0.84)
+    draw.rectangle((0, 0, x1, h), fill=BOOK_PURPLE)
+    draw.rectangle((x1, 0, x2, h), fill=LAW_PURPLE)
+    draw.rectangle((x2, 0, WIDTH, h), fill=BOOK_RED)
+
+
 def draw_progress_bar(draw: ImageDraw.ImageDraw, f: int, fonts: dict[str, Any]) -> None:
     x0, x1 = 48, WIDTH - 48
     y0, y1 = HEIGHT - 54, HEIGHT - 40
-    draw_rounded_box(draw, (x0, y0, x1, y1), radius=7, fill=(28, 36, 54))
+    draw_rounded_box(draw, (x0, y0, x1, y1), radius=7, fill=(219, 214, 207), outline=(*WARM_STONE, 120), width=1)
     prog = min(1.0, f / float(TOTAL_FRAMES - 1))
     px = int(round(x0 + prog * (x1 - x0)))
     if px > x0 + 6:
-        draw_rounded_box(draw, (x0, y0, px, y1), radius=7, fill=CYAN)
+        draw_rounded_box(draw, (x0, y0, px, y1), radius=7, fill=BOOK_PURPLE)
+        # Small bookred playhead dot
+        draw.ellipse((px - 6, y0 + 1, px + 6, y1 - 1), fill=BOOK_RED)
 
     # Chapter ticks & labels
     for st, ed, label in CHAPTERS:
         tx = int(round(x0 + (st / float(TOTAL_FRAMES)) * (x1 - x0)))
         if st > 0:
-            draw.line([(tx, y0 - 4), (tx, y1 + 4)], fill=BG, width=3)
+            draw.line([(tx, y0 - 4), (tx, y1 + 4)], fill=SOFT_IVORY, width=3)
         mx = int(round(x0 + ((st + ed) * 0.5 / float(TOTAL_FRAMES)) * (x1 - x0)))
         active = st <= f < ed
         draw.text(
             (mx, y1 + 10),
             label,
-            fill=TEXT if active else MUTED,
+            fill=BOOK_PURPLE if active else WARM_STONE,
             font=fonts["tiny_bold"] if active else fonts["tiny"],
             anchor="ma",
         )
 
 
 def make_intro_frame(mosaic_bg: Image.Image, fonts: dict[str, Any]) -> Image.Image:
-    # Resize mosaic backdrop to full 1920x1080 and darken for high legibility
+    # Resize mosaic backdrop to full 1920x1080 and blend into softivory watermark
     bg_full = mosaic_bg.resize((WIDTH, HEIGHT), Image.Resampling.BILINEAR)
-    bg_arr = (np.array(bg_full, dtype=np.float32) * 0.24).astype(np.uint8)
+    ivory_arr = np.full((HEIGHT, WIDTH, 3), SOFT_IVORY, dtype=np.float32)
+    bg_arr = (np.array(bg_full, dtype=np.float32) * 0.14 + ivory_arr * 0.86).astype(np.uint8)
     img = Image.fromarray(bg_arr)
     draw = ImageDraw.Draw(img, "RGBA")
+    draw_top_accent_bar(draw)
 
-    draw_rounded_box(draw, (780, 128, 1140, 174), radius=23, fill=(34, 211, 238, 42), outline=(*CYAN, 200), width=2)
-    draw.text((960, 151), "AI JIGSAW CHALLENGE", fill=CYAN, font=fonts["badge"], anchor="mm")
+    draw_rounded_box(draw, (780, 124, 1140, 170), radius=23, fill=(*BOOK_PURPLE, 26), outline=(*BOOK_PURPLE, 110), width=2)
+    draw.text((960, 147), "AI JIGSAW CHALLENGE", fill=BOOK_PURPLE, font=fonts["badge"], anchor="mm")
 
-    draw.text((960, 250), "500-Piece Uluru Puzzle", fill=TEXT, font=fonts["hero"], anchor="mm")
+    draw.text((960, 248), "500-Piece Uluru Puzzle", fill=BOOK_BLACK, font=fonts["hero"], anchor="mm")
     draw.text(
         (960, 326),
         "Track A (Blind) vs Track B (Reference-Assisted)",
-        fill=(186, 203, 232),
+        fill=DEEP_CHARCOAL,
         font=fonts["subhero"],
         anchor="mm",
     )
     draw.text(
         (960, 378),
         "25 × 20 Grid  ·  500 Shuffled Pieces  ·  Mixed Random 0° / 90° / 180° / 270° Rotations",
-        fill=MUTED,
-        font=fonts["body"],
+        fill=WARM_STONE,
+        font=fonts["body_bold"],
         anchor="mm",
     )
 
     # Track A card
-    draw_rounded_box(draw, (170, 456, 920, 770), radius=22, fill=(14, 22, 36, 238), outline=(*CYAN, 180), width=3)
-    draw_rounded_box(draw, (212, 496, 466, 540), radius=22, fill=(34, 211, 238, 45), outline=CYAN, width=2)
-    draw.text((339, 518), "TRACK A · BLIND", fill=CYAN, font=fonts["badge"], anchor="mm")
-    draw.text((212, 578), "No Reference Image Allowed", fill=TEXT, font=fonts["card_title"])
-    draw.text((212, 628), "• Reads only anonymous pieces/ + puzzle.json", fill=MUTED, font=fonts["body"])
-    draw.text((212, 668), "• Solves from cut geometry & halo-free edge color", fill=MUTED, font=fonts["body"])
-    draw.text((212, 708), "• 2×2 plaquette belief propagation (955/955 MBB)", fill=MUTED, font=fonts["body"])
+    draw_rounded_box(draw, (170, 456, 920, 770), radius=22, fill=BOOK_WHITE, outline=WARM_STONE, width=2)
+    draw_rounded_box(draw, (170, 456, 920, 466), radius=5, fill=BOOK_PURPLE)
+    draw_rounded_box(draw, (212, 496, 466, 540), radius=22, fill=BOOK_PURPLE)
+    draw.text((339, 518), "TRACK A · BLIND", fill=BOOK_WHITE, font=fonts["badge"], anchor="mm")
+    draw.text((212, 578), "No Reference Image Allowed", fill=BOOK_BLACK, font=fonts["card_title"])
+    draw.text((212, 628), "• Reads only anonymous pieces/ + puzzle.json", fill=DEEP_CHARCOAL, font=fonts["body"])
+    draw.text((212, 668), "• Solves from cut geometry & halo-free edge color", fill=DEEP_CHARCOAL, font=fonts["body"])
+    draw.text((212, 708), "• 2×2 plaquette belief propagation (955/955 MBB)", fill=DEEP_CHARCOAL, font=fonts["body"])
 
     # Track B card
-    draw_rounded_box(draw, (1000, 456, 1750, 770), radius=22, fill=(14, 22, 36, 238), outline=(*AMBER, 180), width=3)
-    draw_rounded_box(draw, (1042, 496, 1344, 540), radius=22, fill=(245, 158, 11, 45), outline=AMBER, width=2)
-    draw.text((1193, 518), "TRACK B · REFERENCE", fill=AMBER, font=fonts["badge"], anchor="mm")
-    draw.text((1042, 578), "Reference Image Allowed", fill=TEXT, font=fonts["card_title"])
-    draw.text((1042, 628), "• Uses pieces/ + reference/ULURU-original.jpg", fill=MUTED, font=fonts["body"])
-    draw.text((1042, 668), "• Full-piece (body + tabs) LAB/gradient matching", fill=MUTED, font=fonts["body"])
-    draw.text((1042, 708), "• Joint seam + visual checkerboard refinement", fill=MUTED, font=fonts["body"])
+    draw_rounded_box(draw, (1000, 456, 1750, 770), radius=22, fill=BOOK_WHITE, outline=WARM_STONE, width=2)
+    draw_rounded_box(draw, (1000, 456, 1750, 466), radius=5, fill=LAW_PURPLE)
+    draw_rounded_box(draw, (1042, 496, 1344, 540), radius=22, fill=LAW_PURPLE)
+    draw.text((1193, 518), "TRACK B · REFERENCE", fill=BOOK_WHITE, font=fonts["badge"], anchor="mm")
+    draw.text((1042, 578), "Reference Image Allowed", fill=BOOK_BLACK, font=fonts["card_title"])
+    draw.text((1042, 628), "• Uses pieces/ + reference/ULURU-original.jpg", fill=DEEP_CHARCOAL, font=fonts["body"])
+    draw.text((1042, 668), "• Full-piece (body + tabs) LAB/gradient matching", fill=DEEP_CHARCOAL, font=fonts["body"])
+    draw.text((1042, 708), "• Joint seam + visual checkerboard refinement", fill=DEEP_CHARCOAL, font=fonts["body"])
 
     draw.text(
         (960, 865),
         "Model showcased: Gemini Carbon · high (as of 27 Dec 2026)  ·  Ground truth kept private for grading",
-        fill=MUTED,
+        fill=DEEP_CHARCOAL,
         font=fonts["body"],
         anchor="mm",
     )
     draw.text(
         (960, 920),
         "jigsaw-challenge.pages.dev   ·   github.com/vuhung16au/jigsaw-challenge",
-        fill=CYAN,
+        fill=BOOK_PURPLE,
         font=fonts["body_bold"],
         anchor="mm",
     )
@@ -376,48 +402,57 @@ def make_intro_frame(mosaic_bg: Image.Image, fonts: dict[str, Any]) -> Image.Ima
 
 
 def make_outro_frame(solved_preview: Image.Image, fonts: dict[str, Any]) -> Image.Image:
-    bg_arr = (np.array(solved_preview.resize((WIDTH, HEIGHT), Image.Resampling.BILINEAR), dtype=np.float32) * 0.16).astype(np.uint8)
+    ivory_arr = np.full((HEIGHT, WIDTH, 3), SOFT_IVORY, dtype=np.float32)
+    bg_arr = (
+        np.array(solved_preview.resize((WIDTH, HEIGHT), Image.Resampling.BILINEAR), dtype=np.float32) * 0.12
+        + ivory_arr * 0.88
+    ).astype(np.uint8)
     img = Image.fromarray(bg_arr)
     draw = ImageDraw.Draw(img, "RGBA")
+    draw_top_accent_bar(draw)
 
-    draw_rounded_box(draw, (740, 108, 1180, 154), radius=23, fill=(52, 211, 153, 42), outline=(*GREEN, 200), width=2)
-    draw.text((960, 131), "OFFICIAL VERIFIED SCORECARD", fill=GREEN, font=fonts["badge"], anchor="mm")
+    draw_rounded_box(draw, (740, 108, 1180, 154), radius=23, fill=BOOK_PURPLE)
+    draw.ellipse((766, 125, 778, 137), fill=BOOK_RED)
+    draw.text((972, 131), "OFFICIAL VERIFIED SCORECARD", fill=BOOK_WHITE, font=fonts["badge"], anchor="mm")
 
-    draw.text((960, 224), "100.0% Clean Sweep — Both Tracks", fill=TEXT, font=fonts["hero"], anchor="mm")
-    draw.text((960, 290), "Model: Gemini Carbon · high  ·  Uluru (25 × 20 = 500 pieces)", fill=MUTED, font=fonts["subhero"], anchor="mm")
+    draw.text((960, 224), "100.0% Clean Sweep — Both Tracks", fill=BOOK_BLACK, font=fonts["hero"], anchor="mm")
+    draw.text((960, 290), "Model: Gemini Carbon · high  ·  Uluru (25 × 20 = 500 pieces)", fill=DEEP_CHARCOAL, font=fonts["subhero"], anchor="mm")
 
-    # Scorecard box
-    draw_rounded_box(draw, (220, 355, 1700, 745), radius=22, fill=(14, 20, 32, 240), outline=BORDER, width=2)
+    # Scorecard box (white card with solid bookpurple header bar)
+    draw_rounded_box(draw, (220, 355, 1700, 745), radius=22, fill=BOOK_WHITE, outline=WARM_STONE, width=2)
+    draw.rounded_rectangle((220, 355, 1700, 444), radius=22, fill=BOOK_PURPLE)
+    draw.rectangle((220, 412, 1700, 444), fill=BOOK_PURPLE)
+    draw.line([(220, 444), (1700, 444)], fill=LAW_PURPLE, width=4)
+
     cols_x = [390, 690, 960, 1230, 1500]
     headers = ["Track", "Exact (pos+rot)", "Neighbor Adj", "Shape Viol.", "Runtime"]
     for cx, h_txt in zip(cols_x, headers):
-        draw.text((cx, 405), h_txt, fill=MUTED, font=fonts["body_bold"], anchor="mm")
-    draw.line([(260, 442), (1660, 442)], fill=BORDER, width=2)
+        draw.text((cx, 400), h_txt, fill=BOOK_WHITE, font=fonts["body_bold"], anchor="mm")
 
-    # Row A
-    draw_rounded_box(draw, (256, 466, 1664, 574), radius=14, fill=(34, 211, 238, 22), outline=(*CYAN, 110), width=1)
-    draw.text((390, 520), "Track A · Blind", fill=CYAN, font=fonts["card_title"], anchor="mm")
-    draw.text((690, 520), "100.0% (500/500)", fill=GREEN, font=fonts["card_title"], anchor="mm")
-    draw.text((960, 520), "100.0%", fill=TEXT, font=fonts["card_title"], anchor="mm")
-    draw.text((1230, 520), "0 / 955", fill=TEXT, font=fonts["card_title"], anchor="mm")
-    draw.text((1500, 520), "37.87s", fill=CYAN, font=fonts["card_title"], anchor="mm")
+    # Row A (Track A · Blind)
+    draw_rounded_box(draw, (256, 470, 1664, 578), radius=14, fill=(*BOOK_PURPLE, 18), outline=(*BOOK_PURPLE, 90), width=1)
+    draw.text((390, 524), "Track A · Blind", fill=BOOK_PURPLE, font=fonts["card_title"], anchor="mm")
+    draw.text((690, 524), "100.0% (500/500)", fill=BOOK_BLACK, font=fonts["card_title"], anchor="mm")
+    draw.text((960, 524), "100.0%", fill=DEEP_CHARCOAL, font=fonts["card_title"], anchor="mm")
+    draw.text((1230, 524), "0 / 955", fill=DEEP_CHARCOAL, font=fonts["card_title"], anchor="mm")
+    draw.text((1500, 524), "37.87s", fill=BOOK_PURPLE, font=fonts["card_title"], anchor="mm")
 
-    # Row B
-    draw_rounded_box(draw, (256, 600, 1664, 708), radius=14, fill=(245, 158, 11, 22), outline=(*AMBER, 110), width=1)
-    draw.text((390, 654), "Track B · Ref", fill=AMBER, font=fonts["card_title"], anchor="mm")
-    draw.text((690, 654), "100.0% (500/500)", fill=GREEN, font=fonts["card_title"], anchor="mm")
-    draw.text((960, 654), "100.0%", fill=TEXT, font=fonts["card_title"], anchor="mm")
-    draw.text((1230, 654), "0 / 955", fill=TEXT, font=fonts["card_title"], anchor="mm")
-    draw.text((1500, 654), "88.59s", fill=AMBER, font=fonts["card_title"], anchor="mm")
+    # Row B (Track B · Ref)
+    draw_rounded_box(draw, (256, 604, 1664, 712), radius=14, fill=(*LAW_PURPLE, 18), outline=(*LAW_PURPLE, 90), width=1)
+    draw.text((390, 658), "Track B · Ref", fill=LAW_PURPLE, font=fonts["card_title"], anchor="mm")
+    draw.text((690, 658), "100.0% (500/500)", fill=BOOK_BLACK, font=fonts["card_title"], anchor="mm")
+    draw.text((960, 658), "100.0%", fill=DEEP_CHARCOAL, font=fonts["card_title"], anchor="mm")
+    draw.text((1230, 658), "0 / 955", fill=DEEP_CHARCOAL, font=fonts["card_title"], anchor="mm")
+    draw.text((1500, 658), "88.59s", fill=LAW_PURPLE, font=fonts["card_title"], anchor="mm")
 
     # CTA pills
-    draw_rounded_box(draw, (320, 810, 930, 900), radius=16, fill=(34, 211, 238, 35), outline=CYAN, width=2)
-    draw.text((625, 840), "LIVE LEADERBOARD", fill=CYAN, font=fonts["tiny_bold"], anchor="mm")
-    draw.text((625, 872), "https://jigsaw-challenge.pages.dev", fill=TEXT, font=fonts["body_bold"], anchor="mm")
+    draw_rounded_box(draw, (320, 810, 930, 900), radius=16, fill=BOOK_PURPLE)
+    draw.text((625, 840), "LIVE LEADERBOARD", fill=SOFT_IVORY, font=fonts["tiny_bold"], anchor="mm")
+    draw.text((625, 872), "https://jigsaw-challenge.pages.dev", fill=BOOK_WHITE, font=fonts["body_bold"], anchor="mm")
 
-    draw_rounded_box(draw, (990, 810, 1600, 900), radius=16, fill=(96, 165, 250, 35), outline=(96, 165, 250), width=2)
-    draw.text((1295, 840), "OPEN SOURCE · SUBMIT A PR", fill=(96, 165, 250), font=fonts["tiny_bold"], anchor="mm")
-    draw.text((1295, 872), "github.com/vuhung16au/jigsaw-challenge", fill=TEXT, font=fonts["body_bold"], anchor="mm")
+    draw_rounded_box(draw, (990, 810, 1600, 900), radius=16, fill=BOOK_WHITE, outline=LAW_PURPLE, width=3)
+    draw.text((1295, 840), "OPEN SOURCE · SUBMIT A PR", fill=LAW_PURPLE, font=fonts["tiny_bold"], anchor="mm")
+    draw.text((1295, 872), "github.com/vuhung16au/jigsaw-challenge", fill=BOOK_BLACK, font=fonts["body_bold"], anchor="mm")
     return img
 
 
@@ -555,10 +590,10 @@ def main() -> int:
     gd = ImageDraw.Draw(empty_panel_a)
     for r in range(rows + 1):
         y = int(round(board_oy + r * cell_h))
-        gd.line([(int(round(board_ox)), y), (int(round(board_ox + board_w)), y)], fill=(29, 39, 58), width=1)
+        gd.line([(int(round(board_ox)), y), (int(round(board_ox + board_w)), y)], fill=GRID_LINE, width=1)
     for c in range(cols + 1):
         x = int(round(board_ox + c * cell_w))
-        gd.line([(x, int(round(board_oy))), (x, int(round(board_oy + board_h)))], fill=(29, 39, 58), width=1)
+        gd.line([(x, int(round(board_oy))), (x, int(round(board_oy + board_h)))], fill=GRID_LINE, width=1)
 
     scat_panel_a = empty_panel_a.copy()
     scat_panel_a.paste(scattered_a, (int(round(board_ox)), int(round(board_oy))))
@@ -601,51 +636,51 @@ def main() -> int:
 
             canvas = Image.new("RGB", (WIDTH, HEIGHT), BG)
             draw = ImageDraw.Draw(canvas, "RGBA")
+            draw_top_accent_bar(draw)
 
             # Top header bar
             sec_now = f // FPS
             mm, ss = divmod(sec_now, 60)
-            draw.text((48, 36), "AI Jigsaw Challenge · Uluru (500 pcs)", fill=TEXT, font=fonts["header"], anchor="lm")
-            draw_rounded_box(draw, (WIDTH - 220, 18, WIDTH - 48, 56), radius=19, fill=SURFACE, outline=BORDER, width=1)
-            draw.text((WIDTH - 134, 37), f"{mm:02d}:{ss:02d}", fill=CYAN, font=fonts["counter"], anchor="mm")
+            draw.text((48, 38), "AI Jigsaw Challenge · Uluru (500 pcs)", fill=BOOK_BLACK, font=fonts["header"], anchor="lm")
+            draw_rounded_box(draw, (WIDTH - 200, 20, WIDTH - 48, 58), radius=19, fill=SURFACE, outline=BORDER, width=2)
+            draw.text((WIDTH - 124, 39), f"{mm:02d}:{ss:02d}", fill=BOOK_PURPLE, font=fonts["counter"], anchor="mm")
 
             # Phase banner text
             if f < F_PHASE1_END:
                 phase_txt = "Phase 1 · 500 Shuffled & Randomly Rotated Pieces (0° / 90° / 180° / 270°)"
-                phase_col = MUTED
+                phase_col = WARM_STONE
                 strat_a = "Input: pieces/ + puzzle.json ONLY"
                 strat_b = "Input: pieces/ + ULURU-original.jpg"
             elif f < F_PHASE2_END:
                 phase_txt = "Phase 2 · Border + 2×2 Plaquette Percolation vs Visual Landmark Anchoring"
-                phase_col = TEXT
+                phase_col = DEEP_CHARCOAL
                 strat_a = "Strategy: Outer border ring → 2×2 plaquette BFS"
                 strat_b = "Strategy: Red rock & golden grass anchored first"
             elif f < F_PHASE3_END:
                 phase_txt = "Phase 3 · Resolving Uniform Blue Sky & Clouds with Zero Shape Violations"
-                phase_col = TEXT
+                phase_col = DEEP_CHARCOAL
                 strat_a = "2×-DT Chamfer + Sparse-Matrix 2×2 Belief Prop."
                 strat_b = "Joint seam + full-piece (body+tabs) checkerboard"
             else:
                 phase_txt = "Phase 4 · Completed 500 / 500 Interlocking Lock — 100.0% Exact on Both Tracks!"
-                phase_col = GREEN
+                phase_col = BOOK_PURPLE
                 strat_a = "SOLVED: 500/500 Exact · 0.00 Err · 37.87s"
                 strat_b = "SOLVED: 500/500 Exact · 0.00 Err · 88.59s"
 
-            draw.text((960, 37), phase_txt, fill=phase_col, font=fonts["phase"], anchor="mm")
+            draw.text((960, 39), phase_txt, fill=phase_col, font=fonts["phase"], anchor="mm")
 
             # Track title badges above panels
-            draw_rounded_box(draw, (LEFT_X, 82, LEFT_X + 350, 128), radius=12, fill=(34, 211, 238, 35), outline=CYAN, width=2)
-            draw.text((LEFT_X + 175, 105), "TRACK A · BLIND (NO REF)", fill=CYAN, font=fonts["badge"], anchor="mm")
-            draw.text((LEFT_X + PANEL_W - 8, 105), f"Placed: {placed_a:3d} / 500", fill=TEXT, font=fonts["counter"], anchor="rm")
+            draw_rounded_box(draw, (LEFT_X, 82, LEFT_X + 350, 128), radius=12, fill=TRACK_A_COLOR)
+            draw.text((LEFT_X + 175, 105), "TRACK A · BLIND (NO REF)", fill=BOOK_WHITE, font=fonts["badge"], anchor="mm")
+            draw.text((LEFT_X + PANEL_W - 8, 105), f"Placed: {placed_a:3d} / 500", fill=BOOK_BLACK, font=fonts["counter"], anchor="rm")
 
-            draw_rounded_box(draw, (RIGHT_X, 82, RIGHT_X + 410, 128), radius=12, fill=(245, 158, 11, 35), outline=AMBER, width=2)
-            draw.text((RIGHT_X + 205, 105), "TRACK B · REFERENCE-ASSISTED", fill=AMBER, font=fonts["badge"], anchor="mm")
-            draw.text((RIGHT_X + PANEL_W - 8, 105), f"Placed: {placed_b:3d} / 500", fill=TEXT, font=fonts["counter"], anchor="rm")
+            draw_rounded_box(draw, (RIGHT_X, 82, RIGHT_X + 410, 128), radius=12, fill=TRACK_B_COLOR)
+            draw.text((RIGHT_X + 205, 105), "TRACK B · REFERENCE-ASSISTED", fill=BOOK_WHITE, font=fonts["badge"], anchor="mm")
+            draw.text((RIGHT_X + PANEL_W - 8, 105), f"Placed: {placed_b:3d} / 500", fill=BOOK_BLACK, font=fonts["counter"], anchor="rm")
 
             # Composite Left Panel (Track A)
             if f < F_PHASE1_END:
                 pa = scat_panel_a.copy()
-                # Crossfade last 25 frames of Phase 1 into empty grid
                 if f >= F_PHASE1_END - 25:
                     t = (f - (F_PHASE1_END - 25)) / 25.0
                     pa = Image.blend(pa, empty_panel_a, t)
@@ -671,34 +706,35 @@ def main() -> int:
                 for it in items_a[max(0, placed_a - 6) : placed_a]:
                     x_c = int(round(board_ox + it["col"] * cell_w))
                     y_c = int(round(board_oy + it["row"] * cell_h))
-                    da.rectangle([x_c, y_c, x_c + int(cell_w), y_c + int(cell_h)], outline=(*CYAN, 170), width=2)
+                    da.rectangle([x_c, y_c, x_c + int(cell_w), y_c + int(cell_h)], outline=(*BOOK_PURPLE, 220), width=3)
                 db = ImageDraw.Draw(pb, "RGBA")
                 for it in items_b[max(0, placed_b - 6) : placed_b]:
                     x_c = int(round(board_ox + it["col"] * cell_w))
                     y_c = int(round(board_oy + it["row"] * cell_h))
-                    db.rectangle([x_c, y_c, x_c + int(cell_w), y_c + int(cell_h)], outline=(*AMBER, 170), width=2)
+                    db.rectangle([x_c, y_c, x_c + int(cell_w), y_c + int(cell_h)], outline=(*LAW_PURPLE, 220), width=3)
 
             canvas.paste(pa, (LEFT_X, BOARD_Y))
             canvas.paste(pb, (RIGHT_X, BOARD_Y))
 
             # Panel frames & completion pills
-            draw.rounded_rectangle((LEFT_X, BOARD_Y, LEFT_X + PANEL_W, BOARD_Y + PANEL_H), radius=10, outline=CYAN if f >= F_PHASE3_END else BORDER, width=3 if f >= F_PHASE3_END else 2)
-            draw.rounded_rectangle((RIGHT_X, BOARD_Y, RIGHT_X + PANEL_W, BOARD_Y + PANEL_H), radius=10, outline=AMBER if f >= F_PHASE3_END else BORDER, width=3 if f >= F_PHASE3_END else 2)
+            draw.rounded_rectangle((LEFT_X, BOARD_Y, LEFT_X + PANEL_W, BOARD_Y + PANEL_H), radius=10, outline=TRACK_A_COLOR if f >= F_PHASE3_END else BORDER, width=4 if f >= F_PHASE3_END else 2)
+            draw.rounded_rectangle((RIGHT_X, BOARD_Y, RIGHT_X + PANEL_W, BOARD_Y + PANEL_H), radius=10, outline=TRACK_B_COLOR if f >= F_PHASE3_END else BORDER, width=4 if f >= F_PHASE3_END else 2)
 
             if f >= F_PHASE3_END:
                 for px0 in (LEFT_X, RIGHT_X):
-                    draw_rounded_box(draw, (px0 + 250, BOARD_Y + PANEL_H - 76, px0 + 650, BOARD_Y + PANEL_H - 24), radius=26, fill=(10, 28, 22, 232), outline=GREEN, width=2)
-                    draw.text((px0 + 450, BOARD_Y + PANEL_H - 50), "500 / 500 EXACT (100.0%)", fill=GREEN, font=fonts["badge"], anchor="mm")
+                    draw_rounded_box(draw, (px0 + 240, BOARD_Y + PANEL_H - 76, px0 + 660, BOARD_Y + PANEL_H - 24), radius=26, fill=BOOK_PURPLE, outline=BOOK_WHITE, width=2)
+                    draw.ellipse((px0 + 266, BOARD_Y + PANEL_H - 56, px0 + 278, BOARD_Y + PANEL_H - 44), fill=BOOK_RED)
+                    draw.text((px0 + 462, BOARD_Y + PANEL_H - 50), "500 / 500 EXACT (100.0%)", fill=BOOK_WHITE, font=fonts["badge"], anchor="mm")
 
             # Per-panel strategy footer captions
-            draw_rounded_box(draw, (LEFT_X, BOARD_Y + PANEL_H + 14, LEFT_X + PANEL_W, BOARD_Y + PANEL_H + 58), radius=10, fill=SURFACE, outline=BORDER, width=1)
-            draw.text((LEFT_X + PANEL_W // 2, BOARD_Y + PANEL_H + 36), strat_a, fill=CYAN if f >= F_PHASE3_END else TEXT, font=fonts["body"], anchor="mm")
+            draw_rounded_box(draw, (LEFT_X, BOARD_Y + PANEL_H + 14, LEFT_X + PANEL_W, BOARD_Y + PANEL_H + 58), radius=10, fill=SURFACE, outline=TRACK_A_COLOR if f >= F_PHASE3_END else BORDER, width=2 if f >= F_PHASE3_END else 1)
+            draw.text((LEFT_X + PANEL_W // 2, BOARD_Y + PANEL_H + 36), strat_a, fill=TRACK_A_COLOR if f >= F_PHASE3_END else TEXT, font=fonts["body_bold"] if f >= F_PHASE3_END else fonts["body"], anchor="mm")
 
-            draw_rounded_box(draw, (RIGHT_X, BOARD_Y + PANEL_H + 14, RIGHT_X + PANEL_W, BOARD_Y + PANEL_H + 58), radius=10, fill=SURFACE, outline=BORDER, width=1)
-            draw.text((RIGHT_X + PANEL_W // 2, BOARD_Y + PANEL_H + 36), strat_b, fill=AMBER if f >= F_PHASE3_END else TEXT, font=fonts["body"], anchor="mm")
+            draw_rounded_box(draw, (RIGHT_X, BOARD_Y + PANEL_H + 14, RIGHT_X + PANEL_W, BOARD_Y + PANEL_H + 58), radius=10, fill=SURFACE, outline=TRACK_B_COLOR if f >= F_PHASE3_END else BORDER, width=2 if f >= F_PHASE3_END else 1)
+            draw.text((RIGHT_X + PANEL_W // 2, BOARD_Y + PANEL_H + 36), strat_b, fill=TRACK_B_COLOR if f >= F_PHASE3_END else TEXT, font=fonts["body_bold"] if f >= F_PHASE3_END else fonts["body"], anchor="mm")
 
             # Subtle divider between panels
-            draw.line([(960, 148), (960, BOARD_Y + PANEL_H + 58)], fill=BORDER, width=2)
+            draw.line([(960, 148), (960, BOARD_Y + PANEL_H + 58)], fill=WARM_STONE, width=2)
 
             draw_progress_bar(draw, f, fonts)
             assert canvas.size == (WIDTH, HEIGHT) and canvas.mode == "RGB"
