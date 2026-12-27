@@ -21,6 +21,8 @@ We encourage trying **both** tracks and sharing what worked (and what failed!).
 ## Leaderboard
 
 <!-- include: LEADERBOARD.md -->
+**Latest entry:** [`vuhung16au-deepseek-v41-flash-1214-high`](submissions/vuhung16au-deepseek-v41-flash-1214-high/) — `DeepSeek V4.1 Flash 1214 · high` (27 Dec 2026) posts a **100.0% clean sweep across all 4 tracks** (1,300/1,300 exact).
+
 See [**`LEADERBOARD.md`**](LEADERBOARD.md) for the full official standings, per-track rankings, and direct links to each submission's `solution.json`, `solution.png`, and approach notes.
 
 ## Quick Start
