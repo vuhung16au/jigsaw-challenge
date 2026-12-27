@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+dist/
+renders/*.mp4
 ground-truth.json
 **/ground-truth.json
 *.tmp

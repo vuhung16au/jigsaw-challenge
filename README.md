@@ -1,6 +1,11 @@
 # Jigsaw Challenge
 
-Use your AI coding assistant and computer vision skills to solve real shuffled, randomly rotated jigsaw puzzles — and compare how different AI models (Gemini, ChatGPT, Claude, open models, etc.) perform side-by-side!
+[![Live Leaderboard](https://img.shields.io/badge/Live_Leaderboard-jigsaw--challenge.pages.dev-22d3ee?style=flat-square)](https://jigsaw-challenge.pages.dev)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-vuhung16au%2Fjigsaw--challenge-2563eb?style=flat-square)](https://github.com/vuhung16au/jigsaw-challenge)
+
+Use your AI coding assistant and computer vision skills to solve real shuffled, randomly rotated jigsaw puzzles — and compare how different AI models (Gemini, ChatGPT, Claude, DeepSeek, GLM, open models, etc.) perform side-by-side!
+
+> **Live Leaderboard:** [**https://jigsaw-challenge.pages.dev**](https://jigsaw-challenge.pages.dev) (auto-generated from [`LEADERBOARD.md`](LEADERBOARD.md))
 
 ## Puzzles
 
@@ -21,9 +26,9 @@ We encourage trying **both** tracks and sharing what worked (and what failed!).
 ## Leaderboard
 
 <!-- include: LEADERBOARD.md -->
-**Latest entry:** [`vuhung16au-deepseek-v41-flash-1214-high`](submissions/vuhung16au-deepseek-v41-flash-1214-high/) — `DeepSeek V4.1 Flash 1214 · high` (27 Dec 2026) posts a **100.0% clean sweep across all 4 tracks** (1,300/1,300 exact).
-
-See [**`LEADERBOARD.md`**](LEADERBOARD.md) for the full official standings, per-track rankings, and direct links to each submission's `solution.json`, `solution.png`, and approach notes.
+**Latest highlights:**
+- Browse the interactive, sortable, filterable standings at [**https://jigsaw-challenge.pages.dev**](https://jigsaw-challenge.pages.dev).
+- See [**`LEADERBOARD.md`**](LEADERBOARD.md) for the raw Markdown standings, model notes, and direct links to each submission's `solution.json`, `solution.png`, and approach notes.
 
 ## Quick Start
 
@@ -34,6 +39,18 @@ See [**`LEADERBOARD.md`**](LEADERBOARD.md) for the full official standings, per-
    python3 scripts/validate_submission.py submissions/<handle>-<model>/uluru/blind puzzles/uluru/puzzle.json
    ```
 4. Submit a Pull Request following [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Local Build, Video & Deploy
+
+```bash
+make site       # Build static Cloudflare Pages leaderboard into dist/
+make preview    # Serve dist/ locally at http://127.0.0.1:8788
+make deploy     # Build and deploy dist/ to Cloudflare Pages (jigsaw-challenge.pages.dev)
+make video      # Render 16:9 Uluru Track A vs Track B MP4 (renders/uluru-track-a-vs-b.mp4)
+make validate   # Validate all submission directories
+```
+
+Upload-ready YouTube & Instagram metadata for the Uluru showcase video lives in [`docs/uluru-video-social.md`](docs/uluru-video-social.md).
 
 ## Official Grading Metrics
 
